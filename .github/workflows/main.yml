@@ -16,9 +16,8 @@ jobs:
 
     strategy:
       matrix:
-        node-version: '24'
-
-    steps:
+        node-version: [24]
+      steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
