@@ -1,0 +1,59 @@
+name: Recipe App CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: |
+          package-lock.json
+
+    
+    - name: Install backend dependencies
+      run: |
+        cd backend
+        npm ci
+    
+    - name: Install frontend dependencies
+      run: |
+        cd frontend
+        npm ci
+
+    - name: Run backend tests
+      run: |
+        cd backend
+        npm test
+    
+    - name: Run frontend tests
+      run: |
+        cd frontend
+        npm test
+    
+    
+    
+    - name: Build backend image
+      if: success()
+      run: |
+        cd backend
+        docker build -t recipe-backend:${{ github.sha }} .
+
+    
+    - name: Build frontend image
+      if: success()
+      run: |
+        cd frontend
+        docker build -t recipe-frontend:${{ github.sha }} .
