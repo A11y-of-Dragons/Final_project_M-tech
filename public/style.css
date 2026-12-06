@@ -1,0 +1,83 @@
+
+/* General page styling */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f7f8fa;
+    font-family: Arial, sans-serif;
+    color: #212529;
+}
+
+/* Main layout */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Photo gallery */
+
+#photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.photo-card {
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.photo-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Board buttons */
+
+.board-button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.board-button:hover {
+    background-color: #e9ecef;
+}
+
+.board-button.active {
+    background-color: #e7f0ff;
+    font-weight: bold;
+}
+
+/* Form elements */
+
+input,
+button {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+
+    #photo-grid {
+        grid-template-columns: 1fr;
+    }
+}
