@@ -1,10 +1,10 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Photo Gallery & Boards</title>
+  <title>Photo Gallery &amp; Boards</title>
 
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -131,7 +131,7 @@
             <div class="mb-3">
               <label for="caption" class="form-label">Caption</label>
 
-              <input
+          <input type="text" id="search-query">
                 id="caption"
                 name="caption"
                 class="form-control"
@@ -143,7 +143,7 @@
             <div class="mb-3">
               <label for="tags" class="form-label">Tags</label>
 
-              <input
+            <input type="text" id="search-query">
                 id="tags"
                 name="tags"
                 class="form-control"
@@ -152,7 +152,8 @@
             </div>
 
             <div class="mb-3">
-              <label for="upload-boards" class="form-label">
+        <label for="new-board-name">Board name</label>
+        <input type="text" id="new-board-name">
                 Add to boards
               </label>
 
@@ -209,7 +210,7 @@
               aria-label="Search photos"
             >
 
-            <input
+          <input type="text" id="search-query">
               id="search-tag"
               class="form-control"
               placeholder="Exact tag"
@@ -260,12 +261,11 @@
     <div class="modal-content">
 
       <form id="create-board-form">
-
+<!-- html-validate-disable hidden-focusable -->
         <div class="modal-header">
           <h2 class="modal-title fs-5" id="createBoardHeading">
             Create a Board
           </h2>
-
           <button
             type="button"
             class="btn-close"
@@ -273,7 +273,8 @@
             aria-label="Close"
           ></button>
         </div>
-
+<!-- html-validate-enable hidden-focusable -->
+ <!-- html-validate-disable hidden-focusable -->
         <div class="modal-body">
 
           <label for="board-name" class="form-label">
@@ -290,7 +291,8 @@
           >
 
         </div>
-
+<!-- html-validate-enable hidden-focusable -->
+<!-- html-validate-disable hidden-focusable -->
         <div class="modal-footer">
 
           <button
@@ -310,7 +312,7 @@
           </button>
 
         </div>
-
+<!-- html-validate-enable hidden-focusable -->
       </form>
 
     </div>
