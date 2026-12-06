@@ -472,13 +472,24 @@ app.use((error, _req, res, _next) => {
   });
 });
 
+
 async function start() {
   await fs.mkdir(uploadDir, { recursive: true });
+
   const port = Number(process.env.PORT || 3000);
-  app.listen(port, () => console.log(`Photo API listening on port ${port}`));
+
+  return app.listen(port, () => {
+    console.log(`Photo API listening on port ${port}`);
+  });
 }
 
-start().catch(error => {
-  console.error("Could not start the server:", error);
-  process.exitCode = 1;
-});
+// Only start the server when this file is run directly.
+if (require.main === module) {
+  start().catch(error => {
+    console.error("Could not start the server:", error);
+    process.exitCode = 1;
+  });
+}
+
+// Export the application for automated testing.
+module.exports = { app, pool, start };

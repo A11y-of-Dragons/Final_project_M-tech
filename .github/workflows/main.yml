@@ -12,6 +12,11 @@ on:
       - main
       - develop
 
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Test Application
@@ -20,11 +25,11 @@ jobs:
     steps:
       # Get repository files
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      # Install Node.js
+      # Configure Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -33,34 +38,54 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      # Check JavaScript files
+      # Check JavaScript
       - name: Run ESLint
         run: npm run lint
 
-      # Validate frontend HTML
+      # Check HTML
       - name: Validate HTML
-        run: npx html-validate "**/*.html"
+        run: npm run lint:html
 
-      # Validate frontend CSS
+      # Check CSS
       - name: Validate CSS
-        run: npx stylelint "**/*.css"
+        run: npm run lint:css
 
-      # Run automated tests
+      # Run Jest tests
       - name: Run Tests
         run: npm test -- --runInBand
 
       # Build application
       - name: Build Application
-        run: npm run build
+        run: npm run build --if-present
 
   docker:
     name: Build Docker Image
     runs-on: ubuntu-latest
+
     needs: test
 
     steps:
+      # Get repository files
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
+      # Build Docker image
       - name: Build Docker Image
-        run: docker build -t photo-api .
+        run: |
+          docker build \
+            -t photo-api:${{ github.sha }} .
+
+      # Export Docker image
+      - name: Export Docker Image
+        run: |
+          docker save \
+            -o photo-api-image.tar \
+            photo-api:${{ github.sha }}
+
+      # Save image as downloadable artifact
+      - name: Upload Docker Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-api-docker-image
+          path: photo-api-image.tar
+          retention-days: 7
