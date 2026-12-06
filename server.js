@@ -493,3 +493,4 @@ if (require.main === module) {
 
 // Export the application for automated testing.
 module.exports = { app, pool, start };
+module.exports = app;
