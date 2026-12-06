@@ -16,24 +16,33 @@ module.exports = [
   js.configs.recommended,
 
   // Backend and Jest tests
-  {
-    files: [
-      "server.js",
-      "tests/**/*.js",
-      "*.config.js",
-      "eslint.config.js"
-    ],
+{
+  files: [
+    "server.js",
+    "tests/**/*.js",
+    "*.config.js",
+    "eslint.config.js"
+  ],
 
-    languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "commonjs",
+  languageOptions: {
+    ecmaVersion: "latest",
+    sourceType: "commonjs",
 
-      globals: {
-        ...globals.node,
-        ...globals.jest
-      }
+    globals: {
+      ...globals.node,
+      ...globals.jest
     }
   },
+
+  rules: {
+    "no-unused-vars": [
+      "error",
+      {
+        argsIgnorePattern: "^_"
+      }
+    ]
+  }
+},
 
   // Frontend JavaScript
   {
