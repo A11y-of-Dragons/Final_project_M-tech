@@ -1,36 +1,59 @@
 
-name: Node.js CI
+name: Photo App CI/CD Pipeline
 
 on:
   push:
-    branches:
-      - main
-      - develop
+    branches: [ main, develop ]
 
   pull_request:
-    branches:
-      - main
-      - develop
+    branches: [ main, develop ]
 
 jobs:
-  test:
+  test-and-build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+    - name: Checkout code
+      uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
 
-      - name: Install Dependencies
-        run: npm ci
+    - name: Install dependencies
+      run: npm ci
 
-      - name: Run Tests
-        run: npm test
+    - name: Run JavaScript linting
+      run: npm run lint
 
-      - name: Build Application
-        run: npm run build --if-present
+    - name: Run HTML validation
+      run: npm run lint:html
+
+    - name: Run CSS validation
+      run: npm run lint:css
+
+    - name: Run application tests
+      run: npm test -- --runInBand
+
+    - name: Build application
+      run: npm run build --if-present
+
+    - name: Build Docker image
+      if: success()
+      run: |
+        docker build -t photo-api:${{ github.sha }} .
+
+    - name: Export Docker image
+      if: success()
+      run: |
+        docker save -o photo-api-image.tar photo-api:${{ github.sha }}
+
+    - name: Upload Docker image
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: photo-api-docker-image
+        path: photo-api-image.tar
+        retention-days: 7

@@ -6,14 +6,21 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "lint": "eslint .",
-    "test": "jest",
+    "test": "jest --runInBand",
     "build": "echo Build Complete"
   },
   "dependencies": {
     "express": "^4.21.2",
     "multer": "^2.0.0",
     "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "html-validate": "^11.25.0",
+    "jest": "^30.0.0",
+    "nodemon": "^3.1.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "supertest": "^7.0.0"
   }
-
-
 }
