@@ -436,13 +436,11 @@ createBoardForm.addEventListener("submit", async event => {
 
         createBoardForm.reset();
 
-        bootstrap.Modal
-            .getOrCreateInstance(
-                document.querySelector("#createBoardModal")
-            )
-            .hide();
+        const modal = document.querySelector("#createBoardModal");
 
-        await loadBoards();
+        if (modal) {
+            modal.hidden = true;
+        }
 
         const newBoard = data.board;
 
