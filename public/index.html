@@ -83,26 +83,69 @@
     </div>
   </main>
 
-  <div class="modal fade" id="createBoardModal" tabindex="-1" aria-labelledby="createBoardHeading" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <form id="create-board-form">
-          <div class="modal-header">
-            <h2 class="modal-title fs-5" id="createBoardHeading">Create a Board</h2>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <label for="board-name" class="form-label">Board name</label>
-            <input id="board-name" name="name" class="form-control" type="text" maxlength="100" placeholder="e.g. Travel Inspiration" required>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-            <button id="create-board-button" type="submit" class="btn btn-primary">Create Board</button>
-          </div>
-        </form>
-      </div>
+<div
+  class="modal fade"
+  id="createBoardModal"
+  tabindex="-1"
+  aria-labelledby="createBoardHeading"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <form id="create-board-form">
+
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="createBoardHeading">
+            Create a Board
+          </h2>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <label for="board-name" class="form-label">
+            Board name
+          </label>
+
+          <input
+            id="board-name"
+            name="name"
+            class="form-control"
+            type="text"
+            maxlength="100"
+            placeholder="e.g. Travel Inspiration"
+            required
+          >
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+
+          <button
+            id="create-board-button"
+            type="submit"
+            class="btn btn-primary"
+          >
+            Create Board
+          </button>
+        </div>
+
+      </form>
+
     </div>
   </div>
+</div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/script.js" defer></script>
