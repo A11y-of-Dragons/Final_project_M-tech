@@ -72,7 +72,7 @@ button {
 
 /* Responsive layout */
 
-@media (max-width: 600px) {
+@media (width <= 600px){
     .container {
         width: 95%;
     }
